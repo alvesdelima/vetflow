@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>VET FLOW | Cadastro do Paciente</title>
+
+    <style>
+      :root {
+        --bg: #0b0f0e;
+        --card: #111716;
+        --card-secondary: #151c1a;
+        --border: #26302d;
+        --text: #f3f5f4;
+        --text-secondary: #9aa6a2;
+        --text-muted: #697570;
+        --primary: #31c48d;
+        --primary-hover: #28ad7b;
+        --primary-soft: rgba(49, 196, 141, 0.1);
+        --danger: #ef6b73;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+
+        background:
+          radial-gradient(
+            circle at top,
+            rgba(49, 196, 141, 0.08),
+            transparent 35%
+          ),
+          var(--bg);
+
+        color: var(--text);
+        min-height: 100vh;
+        padding: 32px 16px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      /* =========================
+       HEADER
+    ========================= */
+
+      .header {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 22px;
+        color: var(--primary);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      .brand-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: var(--primary-soft);
+        border: 1px solid rgba(49, 196, 141, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+      }
+
+      .header h1 {
+        font-size: 30px;
+        line-height: 1.2;
+        margin-bottom: 10px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      .header p {
+        max-width: 520px;
+        margin: 0 auto;
+        color: var(--text-secondary);
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      /* =========================
+       CARD
+    ========================= */
+
+      .card {
+        background: rgba(17, 23, 22, 0.95);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow:
+          0 20px 60px rgba(0, 0, 0, 0.35),
+          0 0 0 1px rgba(255, 255, 255, 0.01);
+      }
+
+      /* =========================
+       SECTION
+    ========================= */
+
+      .section {
+        margin-bottom: 32px;
+      }
+
+      .section:last-of-type {
+        margin-bottom: 12px;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+
+        margin-bottom: 20px;
+        padding-bottom: 13px;
+
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-number {
+        width: 30px;
+        height: 30px;
+
+        border-radius: 9px;
+
+        background: var(--primary-soft);
+        border: 1px solid rgba(49, 196, 141, 0.15);
+
+        color: var(--primary);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-weight: 700;
+        font-size: 13px;
+      }
+
+      .section-title h2 {
+        font-size: 16px;
+        font-weight: 650;
+        color: var(--text);
+      }
+
+      /* =========================
+       FORM
+    ========================= */
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 17px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #c7cfcc;
+      }
+
+      .required {
+        color: var(--primary);
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+
+        background: var(--card-secondary);
+
+        border: 1px solid var(--border);
+        border-radius: 10px;
+
+        padding: 13px 14px;
+
+        font-family: inherit;
+        font-size: 14px;
+
+        color: var(--text);
+
+        outline: none;
+
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s,
+          background 0.2s;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: var(--text-muted);
+      }
+
+      input:hover,
+      select:hover,
+      textarea:hover {
+        border-color: #34403c;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        background: #18201e;
+
+        border-color: var(--primary);
+
+        box-shadow: 0 0 0 3px rgba(49, 196, 141, 0.08);
+      }
+
+      select {
+        appearance: none;
+        cursor: pointer;
+
+        background-image:
+          linear-gradient(45deg, transparent 50%, #697570 50%),
+          linear-gradient(135deg, #697570 50%, transparent 50%);
+
+        background-position:
+          calc(100% - 18px) 50%,
+          calc(100% - 13px) 50%;
+
+        background-size:
+          5px 5px,
+          5px 5px;
+
+        background-repeat: no-repeat;
+      }
+
+      select option {
+        background: #111716;
+        color: var(--text);
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 110px;
+        line-height: 1.5;
+      }
+
+      /* =========================
+       CHECKBOX
+    ========================= */
+
+      .checkbox-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+
+        margin-top: 16px;
+        padding: 14px;
+
+        border-radius: 10px;
+
+        background: rgba(255, 255, 255, 0.015);
+        border: 1px solid var(--border);
+      }
+
+      .checkbox-group input {
+        width: 17px;
+        height: 17px;
+
+        margin-top: 1px;
+
+        accent-color: var(--primary);
+
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .checkbox-group label {
+        font-size: 12px;
+        line-height: 1.55;
+        color: var(--text-secondary);
+        font-weight: 400;
+        cursor: pointer;
+      }
+
+      /* =========================
+       BUTTON
+    ========================= */
+
+      .submit-button {
+        width: 100%;
+
+        border: none;
+        border-radius: 11px;
+
+        padding: 15px 18px;
+        margin-top: 20px;
+
+        background: var(--primary);
+
+        color: #07130f;
+
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 750;
+
+        cursor: pointer;
+
+        transition:
+          transform 0.2s,
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .submit-button:hover {
+        background: var(--primary-hover);
+
+        transform: translateY(-1px);
+
+        box-shadow: 0 8px 25px rgba(49, 196, 141, 0.16);
+      }
+
+      .submit-button:active {
+        transform: translateY(0);
+      }
+
+      .submit-button:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      /* =========================
+       PRIVACY
+    ========================= */
+
+      .privacy {
+        text-align: center;
+
+        margin-top: 15px;
+
+        color: var(--text-muted);
+
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      /* =========================
+       SUCCESS
+    ========================= */
+
+      .success {
+        display: none;
+        text-align: center;
+        padding: 42px 15px;
+      }
+
+      .success-icon {
+        width: 68px;
+        height: 68px;
+
+        margin: 0 auto 20px;
+
+        border-radius: 50%;
+
+        background: var(--primary-soft);
+        border: 1px solid rgba(49, 196, 141, 0.2);
+
+        color: var(--primary);
+
+        font-size: 30px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .success h2 {
+        font-size: 23px;
+        margin-bottom: 10px;
+      }
+
+      .success p {
+        max-width: 430px;
+        margin: 0 auto;
+
+        color: var(--text-secondary);
+
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      /* =========================
+       FOOTER
+    ========================= */
+
+      .footer {
+        text-align: center;
+
+        margin-top: 20px;
+
+        color: var(--text-muted);
+
+        font-size: 11px;
+      }
+
+      /* =========================
+       MOBILE
+    ========================= */
+
+      @media (max-width: 600px) {
+        body {
+          padding: 22px 12px;
+        }
+
+        .header {
+          margin-bottom: 22px;
+        }
+
+        .header h1 {
+          font-size: 25px;
+        }
+
+        .header p {
+          font-size: 14px;
+        }
+
+        .card {
+          padding: 21px 16px;
+          border-radius: 16px;
+        }
+
+        .form-grid {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+
+        .full {
+          grid-column: auto;
+        }
+
+        .section {
+          margin-bottom: 28px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- HEADER -->
+
+      <header class="header">
+        <div class="brand">
+          <div class="brand-icon">🐾</div>
+
+          VET FLOW
+        </div>
+
+        <h1>Cadastro do Paciente</h1>
+
+        <p>
+          Preencha os dados abaixo para agilizar o atendimento e garantir que as
+          informações do seu pet estejam completas.
+        </p>
+      </header>
+
+      <!-- CARD -->
+
+      <div class="card">
+        <!--
+        O iframe recebe a resposta do webhook
+        sem sair da página.
+      -->
+
+        <iframe
+          name="webhook-response"
+          id="webhook-response"
+          style="display: none"
+        >
+        </iframe>
+
+        <form
+          id="vetForm"
+          action="https://webhook.gestoraautomatica.online/webhook/vetflow-recebe-dados"
+          method="POST"
+          target="webhook-response"
+        >
+          <!-- =========================
+             TUTOR
+        ========================= -->
+
+          <div class="section">
+            <div class="section-title">
+              <div class="section-number">1</div>
+
+              <h2>Dados do tutor</h2>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="tutor_nome">
+                  Nome completo
+                  <span class="required">*</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="tutor_nome"
+                  name="tutor_nome"
+                  placeholder="Digite seu nome completo"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="tutor_telefone">
+                  WhatsApp
+                  <span class="required">*</span>
+                </label>
+
+                <input
+                  type="tel"
+                  id="tutor_telefone"
+                  name="tutor_telefone"
+                  placeholder="(00) 00000-0000"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="tutor_email">
+                  E-mail
+                  <span class="required">*</span>
+                </label>
+
+                <input
+                  type="email"
+                  id="tutor_email"
+                  name="tutor_email"
+                  placeholder="seu@email.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group full">
+                <label for="tutor_cpf"> CPF </label>
+
+                <input
+                  type="text"
+                  id="tutor_cpf"
+                  name="tutor_cpf"
+                  placeholder="000.000.000-00"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- =========================
+             PACIENTE
+        ========================= -->
+
+          <div class="section">
+            <div class="section-title">
+              <div class="section-number">2</div>
+
+              <h2>Dados do paciente</h2>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="pet_nome">
+                  Nome do pet
+                  <span class="required">*</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="pet_nome"
+                  name="pet_nome"
+                  placeholder="Nome do animal"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="pet_especie">
+                  Espécie
+                  <span class="required">*</span>
+                </label>
+
+                <select id="pet_especie" name="pet_especie" required>
+                  <option value="">Selecione</option>
+
+                  <option value="Cachorro">Cachorro</option>
+
+                  <option value="Gato">Gato</option>
+
+                  <option value="Ave">Ave</option>
+
+                  <option value="Roedor">Roedor</option>
+
+                  <option value="Réptil">Réptil</option>
+
+                  <option value="Outro">Outro</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="pet_raca"> Raça </label>
+
+                <input
+                  type="text"
+                  id="pet_raca"
+                  name="pet_raca"
+                  placeholder="Ex.: Golden Retriever"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="pet_sexo"> Sexo </label>
+
+                <select id="pet_sexo" name="pet_sexo">
+                  <option value="">Selecione</option>
+
+                  <option value="Macho">Macho</option>
+
+                  <option value="Fêmea">Fêmea</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="pet_idade"> Idade </label>
+
+                <input
+                  type="text"
+                  id="pet_idade"
+                  name="pet_idade"
+                  placeholder="Ex.: 4 anos"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="pet_peso"> Peso </label>
+
+                <input
+                  type="text"
+                  id="pet_peso"
+                  name="pet_peso"
+                  placeholder="Ex.: 12 kg"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- =========================
+             ATENDIMENTO
+        ========================= -->
+
+          <div class="section">
+            <div class="section-title">
+              <div class="section-number">3</div>
+
+              <h2>Informações do atendimento</h2>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="motivo">
+                  Motivo da consulta
+                  <span class="required">*</span>
+                </label>
+
+                <textarea
+                  id="motivo"
+                  name="motivo"
+                  placeholder="Conte brevemente o motivo do atendimento..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group full">
+                <label for="observacoes"> Observações adicionais </label>
+
+                <textarea
+                  id="observacoes"
+                  name="observacoes"
+                  placeholder="Alguma informação importante sobre o paciente?"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- =========================
+             CONSENTIMENTO
+        ========================= -->
+
+          <div class="checkbox-group">
+            <input
+              type="checkbox"
+              id="consentimento"
+              name="consentimento"
+              value="sim"
+              required
+            />
+
+            <label for="consentimento">
+              Confirmo que as informações fornecidas são verdadeiras e autorizo
+              seu uso para fins relacionados ao atendimento do paciente.
+            </label>
+          </div>
+
+          <!-- =========================
+             BOTÃO
+        ========================= -->
+
+          <button type="submit" class="submit-button" id="submitButton">
+            Enviar cadastro
+          </button>
+
+          <div class="privacy">
+            🔒 Seus dados serão enviados de forma segura para a equipe
+            responsável pelo atendimento.
+          </div>
+        </form>
+
+        <!-- =========================
+           SUCESSO
+      ========================= -->
+
+        <div class="success" id="successMessage">
+          <div class="success-icon">✓</div>
+
+          <h2>Cadastro enviado!</h2>
+
+          <p>
+            As informações do paciente foram recebidas com sucesso. Nossa equipe
+            dará continuidade ao atendimento.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer">Powered by VET FLOW</div>
+    </div>
+
+    <script>
+      const form = document.getElementById("vetForm");
+
+      const button = document.getElementById("submitButton");
+
+      const successMessage = document.getElementById("successMessage");
+
+      form.addEventListener("submit", function () {
+        button.disabled = true;
+
+        button.innerText = "Enviando cadastro...";
+
+        /*
+        O formulário é enviado diretamente para
+        o webhook através do iframe.
+      */
+
+        setTimeout(function () {
+          form.style.display = "none";
+
+          successMessage.style.display = "block";
+        }, 1200);
+      });
+    </script>
+  </body>
+</html>
